@@ -7,16 +7,50 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <nav class="navbar" aria-label="Main navigation">
-            <a class="brand" href="#">Mundiveo</a>
-            <div class="nav-links">
-                <a href="#">Home</a>
-                <a href="#">Page 1</a>
-                <a href="#">Page 2</a>
-                <a href="#">Contact</a>
+<header class="navbar">
+
+        <a href="#" class="logo">Mundiveo</a>
+
+        <div class="search-container">
+            <span class="search-icon">⌕</span>
+            <input type="search" placeholder="Search...">
+        </div>
+
+        <div class="nav-controls">
+
+            <button class="nav-btn" id="themeToggle">
+                D/L
+            </button>
+
+            <div class="size-buttons">
+                <button class="nav-btn" id="sizeUp">
+                    Size up
+                </button>
+
+                <button class="nav-btn" id="sizeDown">
+                    Size down
+                </button>
             </div>
-        </nav>
+
+            <select class="language-select" id="language">
+                <option value="en">Language</option>
+                <option value="nl">Nederlands</option>
+                <option value="en">English</option>
+                <option value="de">Deutsch</option>
+                <option value="fr">Français</option>
+            </select>
+
+        </div>
+
+        <div class="auth-buttons">
+            <button class="auth-btn signup">
+                Sign up
+            </button>
+            <button class="auth-btn signin">
+                Sign in
+            </button>
+        </div>
+
     </header>
 
     <!-- The page layout places subscribers beside the main content. -->

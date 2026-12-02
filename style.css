@@ -1,5 +1,8 @@
 
-/* Set the shared page colors and typography. */
+/* ========================================
+   GENERAL
+======================================== */
+
 :root {
     color-scheme: light;
     font-family: Arial, sans-serif;
@@ -8,31 +11,55 @@
 }
 
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    margin: 0;
     min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #263248;
+    transition: 0.3s;
 }
+
+
+/* ========================================
+   NAVBAR
+======================================== */
 
 .navbar {
+    width: 100%;
+    min-height: 85px;
+    background: #ffffff;
     display: flex;
     align-items: center;
-    gap: 2rem;
-    min-height: 68px;
-    padding: 0 7%;
-    background: #fff;
-    border-bottom: 1px solid #e6eaf0;
+    gap: 24px;
+    padding: 12px 40px;
+    border-bottom: 1px solid #e3e8f3;
 }
 
-/* Style the site name and links in the main navigation. */
+/* LOGO */
+
+.logo {
+    color: #2456cf;
+    font-size: 26px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Alternative brand class */
+
 .brand {
     color: #3157d5;
     font-size: 1.2rem;
     font-weight: 700;
     text-decoration: none;
 }
+
+/* NAV LINKS */
 
 .nav-links {
     display: flex;
@@ -51,7 +78,142 @@ body {
     color: #3157d5;
 }
 
-/* Keep the subscriber sidebar and page content aligned in two columns. */
+
+/* ========================================
+   SEARCHBAR
+======================================== */
+
+.search-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    height: 50px;
+    border: 1px solid #dce3f2;
+    border-radius: 30px;
+    padding: 0 18px;
+    margin-left: 35px;
+    min-width: 100px;
+}
+
+.search-icon {
+    font-size: 22px;
+    color: #52647e;
+    margin-right: 12px;
+}
+
+.search-container input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #263248;
+    background: transparent;
+}
+
+
+/* ========================================
+   NAVIGATION CONTROLS
+======================================== */
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* GENERAL BUTTONS */
+
+.nav-btn {
+    height: 50px;
+    min-width: 75px;
+    padding: 0 18px;
+    border-radius: 25px;
+    border: 1px solid #dce3f2;
+    background: #1755ed;
+    color: #ffffff;
+    font-size: 15px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.nav-btn:hover {
+    background: #333333;
+}
+
+/* SIZE BUTTONS */
+
+.size-buttons {
+    display: flex;
+    gap: 4px;
+}
+
+.size-buttons button {
+    min-width: 0;
+    padding: 0 15px;
+}
+
+/* LANGUAGE */
+
+.language-select {
+    height: 50px;
+    min-width: 125px;
+    padding: 0 18px;
+    border-radius: 25px;
+    border: 1px solid #dce3f2;
+    background: #1755ed;
+    color: #ffffff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+
+/* ========================================
+   SIGN UP / SIGN IN
+======================================== */
+
+.auth-buttons {
+    display: flex;
+    gap: 12px;
+    margin-left: 35px;
+}
+
+.auth-btn {
+    height: 50px;
+    min-width: 105px;
+    padding: 0 20px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.signup {
+    background: #1755ed;
+    border: 1px solid #1755ed;
+    color: white;
+}
+
+.signup:hover {
+    background: #1042c5;
+}
+
+.signin {
+    background: white;
+    border: 1px solid #1755ed;
+    color: #1755ed;
+}
+
+.signin:hover {
+    background: #edf2ff;
+}
+
+
+/* ========================================
+   MAIN LAYOUT
+======================================== */
+
 .layout {
     display: grid;
     grid-template-columns: minmax(210px, 260px) minmax(0, 1fr);
@@ -64,10 +226,26 @@ body {
 .sidebar,
 .content {
     padding: 1.5rem;
-    background: #fff;
+    background: #ffffff;
     border: 1px solid #e6eaf0;
     border-radius: 12px;
 }
+
+/* MAIN CONTENT */
+
+.main-content {
+    max-width: 1220px;
+    height: 180px;
+    margin: 40px auto;
+    background: white;
+    border: 1px solid #dce3f2;
+    border-radius: 15px;
+}
+
+
+/* ========================================
+   HEADINGS AND TEXT
+======================================== */
 
 h1,
 h2,
@@ -80,7 +258,22 @@ p {
     font-size: 1rem;
 }
 
-/* Allow subscribers to scroll vertically when the list exceeds its maximum height. */
+.content h1 {
+    margin-bottom: 0.5rem;
+    font-size: 1.6rem;
+}
+
+.content p {
+    margin-bottom: 0;
+    color: #687588;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   SUBSCRIBERS
+======================================== */
+
 .subscribers {
     display: flex;
     flex-direction: column;
@@ -110,18 +303,11 @@ p {
     font-weight: 700;
 }
 
-.content h1 {
-    margin-bottom: 0.5rem;
-    font-size: 1.6rem;
-}
 
-.content p {
-    margin-bottom: 0;
-    color: #687588;
-    line-height: 1.6;
-}
+/* ========================================
+   VIDEO SECTIONS
+======================================== */
 
-/* Each video section holds a heading and one horizontally scrollable row. */
 .video-section + .video-section {
     margin-top: 2rem;
 }
@@ -133,7 +319,8 @@ p {
     color: #536174;
 }
 
-/* Lay the cards out in a single row and scroll sideways when they overflow. */
+/* VIDEO ROW */
+
 .video-row {
     display: flex;
     gap: 1rem;
@@ -144,12 +331,15 @@ p {
     scrollbar-width: thin;
 }
 
+/* VIDEO CARD */
+
 .video-card {
     flex: 0 0 220px;
     scroll-snap-align: start;
 }
 
-/* Grey 16:9 box that stands in for the real thumbnail. */
+/* VIDEO THUMBNAIL */
+
 .video-thumb {
     aspect-ratio: 16 / 9;
     margin-bottom: 0.5rem;
@@ -168,13 +358,123 @@ p {
     line-height: 1.4;
 }
 
-/* Stack the sidebar and content on narrow screens. */
+
+/* ========================================
+   DARK MODE
+======================================== */
+
+body.dark {
+    background: #171b25;
+    color: white;
+}
+
+body.dark .navbar {
+    background: #202633;
+    border-color: #343e50;
+}
+
+body.dark .main-content,
+body.dark .sidebar,
+body.dark .content {
+    background: #202633;
+    border-color: #343e50;
+}
+
+body.dark .search-container {
+    border-color: #46536a;
+}
+
+body.dark .search-container input {
+    color: white;
+}
+
+body.dark .signin {
+    background: transparent;
+    color: white;
+    border-color: white;
+}
+
+body.dark .nav-links a {
+    color: #c5cede;
+}
+
+body.dark .content p {
+    color: #b4bfd0;
+}
+
+
+/* ========================================
+   RESPONSIVE - TABLETS
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        padding: 15px 20px;
+        gap: 15px;
+    }
+
+    .search-container {
+        order: 3;
+        flex-basis: 100%;
+        margin-left: 0;
+    }
+
+    .auth-buttons {
+        margin-left: auto;
+    }
+
+    .main-content {
+        margin: 25px 20px;
+    }
+}
+
+
+/* ========================================
+   RESPONSIVE - MOBILE
+======================================== */
+
 @media (max-width: 640px) {
+
     .navbar {
         align-items: flex-start;
         flex-direction: column;
         gap: 0.8rem;
         padding: 1rem 1.25rem;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .search-container {
+        order: 0;
+        width: 100%;
+        flex-basis: auto;
+        margin-left: 0;
+    }
+
+    .nav-controls {
+        flex-wrap: wrap;
+    }
+
+    .nav-btn,
+    .language-select {
+        height: 42px;
+        min-width: 60px;
+        padding: 0 12px;
+        font-size: 13px;
+    }
+
+    .auth-buttons {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .auth-btn {
+        flex: 1;
+        height: 44px;
     }
 
     .nav-links {
@@ -185,5 +485,9 @@ p {
         grid-template-columns: 1fr;
         margin-top: 1rem;
         padding: 0 1rem;
+    }
+
+    .main-content {
+        margin: 20px 16px;
     }
 }
