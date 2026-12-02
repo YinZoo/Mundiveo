@@ -121,6 +121,53 @@ p {
     line-height: 1.6;
 }
 
+/* Each video section holds a heading and one horizontally scrollable row. */
+.video-section + .video-section {
+    margin-top: 2rem;
+}
+
+.video-section h2 {
+    margin-bottom: 1rem;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: #536174;
+}
+
+/* Lay the cards out in a single row and scroll sideways when they overflow. */
+.video-row {
+    display: flex;
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-color: #b7c2d0 #f1f3f6;
+    scrollbar-width: thin;
+}
+
+.video-card {
+    flex: 0 0 220px;
+    scroll-snap-align: start;
+}
+
+/* Grey 16:9 box that stands in for the real thumbnail. */
+.video-thumb {
+    aspect-ratio: 16 / 9;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    background: #dfe3ea;
+}
+
+.video-title {
+    margin: 0 0 0.2rem;
+    font-size: 0.95rem;
+}
+
+.content .video-meta {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
 /* Stack the sidebar and content on narrow screens. */
 @media (max-width: 640px) {
     .navbar {
