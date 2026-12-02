@@ -1,14 +1,46 @@
 
-/* ========================================
-   GENERAL
-======================================== */
+/* ==============================
+   MUNDIVEO - BASIS & KLEUREN
+================================ */
 
 :root {
-    color-scheme: light;
-    font-family: Arial, sans-serif;
-    color: #202b3c;
-    background: #f5f7fb;
+    --bg-main: #101714;
+    --bg-panel: #18221d;
+    --bg-card: #1d2923;
+    --bg-hover: #26352d;
+
+    --text-main: #f1f5f2;
+    --text-muted: #a4b3a9;
+
+    --accent: #10b981;
+    --accent-hover: #059669;
+
+    --border: #2b3b32;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
 }
+
+/* Lichte modus */
+
+body.light {
+    --bg-main: #f4f7fb;
+    --bg-panel: #ffffff;
+    --bg-card: #ffffff;
+    --bg-hover: #edf2f8;
+
+    --text-main: #172033;
+    --text-muted: #68758a;
+
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+
+    --border: #dce3ed;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+
+/* ==============================
+   ALGEMEEN
+================================ */
 
 * {
     margin: 0;
@@ -17,103 +49,96 @@
 }
 
 body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
     min-height: 100vh;
-    font-family: Arial, sans-serif;
-    background: #f4f6fb;
-    color: #263248;
-    transition: 0.3s;
+    transition: background 0.3s, color 0.3s;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
 
-/* ========================================
+/* ==============================
    NAVBAR
-======================================== */
+================================ */
 
 .navbar {
     width: 100%;
-    min-height: 85px;
-    background: #ffffff;
+    min-height: 75px;
+    padding: 12px 25px;
+
     display: flex;
     align-items: center;
-    gap: 24px;
-    padding: 12px 40px;
-    border-bottom: 1px solid #e3e8f3;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-/* LOGO */
-
 .logo {
-    color: #2456cf;
-    font-size: 26px;
+    color: var(--accent);
+    font-size: 27px;
     font-weight: bold;
-    text-decoration: none;
     white-space: nowrap;
 }
 
-/* Alternative brand class */
 
-.brand {
-    color: #3157d5;
-    font-size: 1.2rem;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-/* NAV LINKS */
-
-.nav-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-}
-
-.nav-links a {
-    color: #536174;
-    font-size: 0.95rem;
-    text-decoration: none;
-}
-
-.nav-links a:hover,
-.nav-links a:focus-visible {
-    color: #3157d5;
-}
-
-
-/* ========================================
-   SEARCHBAR
-======================================== */
+/* Zoekbalk */
 
 .search-container {
-    flex: 1;
     display: flex;
     align-items: center;
-    height: 50px;
-    border: 1px solid #dce3f2;
-    border-radius: 30px;
-    padding: 0 18px;
-    margin-left: 35px;
-    min-width: 100px;
-}
 
-.search-icon {
-    font-size: 22px;
-    color: #52647e;
-    margin-right: 12px;
+    width: 40%;
+    max-width: 500px;
+    min-width: 180px;
+
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+
+    padding: 10px 15px;
 }
 
 .search-container input {
     width: 100%;
     border: none;
     outline: none;
-    font-size: 16px;
-    color: #263248;
     background: transparent;
+    color: var(--text-main);
+    font-size: 14px;
+}
+
+.search-container input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-icon {
+    color: var(--text-muted);
+    margin-right: 10px;
 }
 
 
-/* ========================================
-   NAVIGATION CONTROLS
-======================================== */
+/* Navbar bediening */
 
 .nav-controls {
     display: flex;
@@ -121,373 +146,373 @@ body {
     gap: 12px;
 }
 
-/* GENERAL BUTTONS */
-
-.nav-btn {
-    height: 50px;
-    min-width: 75px;
-    padding: 0 18px;
-    border-radius: 25px;
-    border: 1px solid #dce3f2;
-    background: #1755ed;
-    color: #ffffff;
-    font-size: 15px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: 0.2s;
-}
-
-.nav-btn:hover {
-    background: #333333;
-}
-
-/* SIZE BUTTONS */
-
 .size-buttons {
     display: flex;
-    gap: 4px;
+    align-items: center;
+    gap: 5px;
 }
 
-.size-buttons button {
-    min-width: 0;
-    padding: 0 15px;
+.size-buttons button,
+#themeToggle {
+    background: var(--bg-hover);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 11px;
 }
 
-/* LANGUAGE */
-
-.language-select {
-    height: 50px;
-    min-width: 125px;
-    padding: 0 18px;
-    border-radius: 25px;
-    border: 1px solid #dce3f2;
-    background: #1755ed;
-    color: #ffffff;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-
-/* ========================================
-   SIGN UP / SIGN IN
-======================================== */
-
-.auth-buttons {
-    display: flex;
-    gap: 12px;
-    margin-left: 35px;
-}
-
-.auth-btn {
-    height: 50px;
-    min-width: 105px;
-    padding: 0 20px;
-    border-radius: 14px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.signup {
-    background: #1755ed;
-    border: 1px solid #1755ed;
+.size-buttons button:hover,
+#themeToggle:hover {
+    background: var(--accent);
     color: white;
 }
 
-.signup:hover {
-    background: #1042c5;
+.language-select {
+    display: flex;
+    align-items: center;
 }
 
-.signin {
-    background: white;
-    border: 1px solid #1755ed;
-    color: #1755ed;
+#language {
+    background: var(--bg-hover);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px;
+    outline: none;
 }
 
-.signin:hover {
-    background: #edf2ff;
+
+/* Inloggen en registreren */
+
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.auth-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.auth-btn.signup {
+    background: var(--accent);
+    color: white;
+}
+
+.auth-btn.signup:hover {
+    background: var(--accent-hover);
+}
+
+.auth-btn.signin {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border);
+}
+
+.auth-btn.signin:hover {
+    background: var(--bg-hover);
 }
 
 
-/* ========================================
-   MAIN LAYOUT
-======================================== */
+/* ==============================
+   PAGINA-INDELING
+================================ */
 
 .layout {
-    display: grid;
-    grid-template-columns: minmax(210px, 260px) minmax(0, 1fr);
-    gap: 1.5rem;
-    max-width: 1200px;
-    margin: 2rem auto;
-    padding: 0 1.5rem;
-}
-
-.sidebar,
-.content {
-    padding: 1.5rem;
-    background: #ffffff;
-    border: 1px solid #e6eaf0;
-    border-radius: 12px;
-}
-
-/* MAIN CONTENT */
-
-.main-content {
-    max-width: 1220px;
-    height: 180px;
-    margin: 40px auto;
-    background: white;
-    border: 1px solid #dce3f2;
-    border-radius: 15px;
+    display: flex;
+    min-height: calc(100vh - 75px);
 }
 
 
-/* ========================================
-   HEADINGS AND TEXT
-======================================== */
+/* ==============================
+   SIDEBAR
+================================ */
 
-h1,
-h2,
-p {
-    margin-top: 0;
+.sidebar {
+    width: 240px;
+    min-width: 240px;
+    padding: 25px 15px;
+
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border);
 }
 
 .sidebar h2 {
-    margin-bottom: 1rem;
-    font-size: 1rem;
+    font-size: 18px;
+    margin-bottom: 20px;
 }
-
-.content h1 {
-    margin-bottom: 0.5rem;
-    font-size: 1.6rem;
-}
-
-.content p {
-    margin-bottom: 0;
-    color: #687588;
-    line-height: 1.6;
-}
-
-
-/* ========================================
-   SUBSCRIBERS
-======================================== */
 
 .subscribers {
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
-    max-height: 360px;
-    overflow-y: auto;
-    scrollbar-color: #b7c2d0 #f1f3f6;
-    scrollbar-width: thin;
+    gap: 15px;
 }
 
 .subscriber {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 12px;
+
+    padding: 8px;
+    border-radius: 10px;
+
+    color: var(--text-main);
+    transition: background 0.2s;
+}
+
+.subscriber:hover {
+    background: var(--bg-hover);
 }
 
 .subscriber-avatar {
-    display: grid;
-    flex: 0 0 42px;
-    width: 42px;
-    height: 42px;
-    place-items: center;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background: #e8edff;
-    color: #3157d5;
-    font-size: 0.8rem;
-    font-weight: 700;
+    object-fit: cover;
+    background: var(--bg-hover);
 }
 
 
-/* ========================================
-   VIDEO SECTIONS
-======================================== */
+/* ==============================
+   HOOFDINHOUD
+================================ */
 
-.video-section + .video-section {
-    margin-top: 2rem;
+.content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+    overflow: hidden;
+}
+
+.video-section {
+    margin-bottom: 40px;
 }
 
 .video-section h2 {
-    margin-bottom: 1rem;
-    font-size: 1.15rem;
-    font-weight: 400;
-    color: #536174;
+    font-size: 23px;
+    margin-bottom: 20px;
+    color: var(--text-main);
 }
 
-/* VIDEO ROW */
+
+/* ==============================
+   VIDEO'S HORIZONTAAL
+================================ */
 
 .video-row {
     display: flex;
-    gap: 1rem;
-    padding-bottom: 0.75rem;
+    flex-direction: row;
+    flex-wrap: nowrap;
+
+    gap: 20px;
+    width: 100%;
+
     overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-color: #b7c2d0 #f1f3f6;
+    overflow-y: hidden;
+
+    padding: 5px 3px 15px;
+
+    scroll-behavior: smooth;
     scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--bg-panel);
 }
 
-/* VIDEO CARD */
+
+/* Videokaarten */
 
 .video-card {
-    flex: 0 0 220px;
-    scroll-snap-align: start;
+    flex: 0 0 calc((100% - 60px) / 4);
+
+    min-width: 220px;
+    max-width: 320px;
+
+    overflow: hidden;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
-/* VIDEO THUMBNAIL */
+.video-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Video-thumbnail */
 
 .video-thumb {
+    display: block;
+    width: 100%;
     aspect-ratio: 16 / 9;
-    margin-bottom: 0.5rem;
-    border-radius: 8px;
-    background: #dfe3ea;
+    object-fit: cover;
+    background: var(--bg-hover);
 }
+
+
+/* Video-informatie */
 
 .video-title {
-    margin: 0 0 0.2rem;
-    font-size: 0.95rem;
-}
-
-.content .video-meta {
-    margin: 0;
-    font-size: 0.85rem;
+    font-size: 16px;
+    font-weight: bold;
     line-height: 1.4;
+
+    padding: 12px 12px 5px;
+    color: var(--text-main);
+}
+
+.video-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 0 12px 14px;
 }
 
 
-/* ========================================
-   DARK MODE
-======================================== */
+/* Scrollbalk */
 
-body.dark {
-    background: #171b25;
-    color: white;
+.video-row::-webkit-scrollbar {
+    height: 7px;
 }
 
-body.dark .navbar {
-    background: #202633;
-    border-color: #343e50;
+.video-row::-webkit-scrollbar-track {
+    background: var(--bg-panel);
+    border-radius: 10px;
 }
 
-body.dark .main-content,
-body.dark .sidebar,
-body.dark .content {
-    background: #202633;
-    border-color: #343e50;
+.video-row::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 10px;
 }
 
-body.dark .search-container {
-    border-color: #46536a;
-}
-
-body.dark .search-container input {
-    color: white;
-}
-
-body.dark .signin {
-    background: transparent;
-    color: white;
-    border-color: white;
-}
-
-body.dark .nav-links a {
-    color: #c5cede;
-}
-
-body.dark .content p {
-    color: #b4bfd0;
+.video-row::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-hover);
 }
 
 
-/* ========================================
+/* ==============================
    RESPONSIVE - TABLETS
-======================================== */
+================================ */
 
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
+    .sidebar {
+        width: 200px;
+        min-width: 200px;
+    }
 
+    .content {
+        padding: 20px;
+    }
+
+    .video-card {
+        flex-basis: calc((100% - 40px) / 3);
+    }
+
+    .search-container {
+        width: 30%;
+    }
+}
+
+
+/* ==============================
+   RESPONSIVE - MOBIEL
+================================ */
+
+@media (max-width: 750px) {
     .navbar {
         flex-wrap: wrap;
-        padding: 15px 20px;
-        gap: 15px;
+        padding: 12px 15px;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 23px;
     }
 
     .search-container {
         order: 3;
-        flex-basis: 100%;
-        margin-left: 0;
+        width: 100%;
+        max-width: none;
+    }
+
+    .nav-controls {
+        gap: 6px;
     }
 
     .auth-buttons {
-        margin-left: auto;
+        gap: 6px;
     }
 
-    .main-content {
-        margin: 25px 20px;
+    .auth-btn {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .subscribers {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+
+    .subscriber {
+        flex-direction: column;
+        min-width: 75px;
+        text-align: center;
+        font-size: 12px;
+    }
+
+    .content {
+        padding: 18px 12px;
+    }
+
+    .video-card {
+        flex: 0 0 75%;
+        min-width: 220px;
+    }
+
+    .video-section h2 {
+        font-size: 20px;
     }
 }
 
 
-/* ========================================
-   RESPONSIVE - MOBILE
-======================================== */
+/* ==============================
+   KLEINE MOBIELE SCHERMEN
+================================ */
 
-@media (max-width: 640px) {
-
-    .navbar {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 0.8rem;
-        padding: 1rem 1.25rem;
-    }
-
-    .logo {
-        font-size: 22px;
-    }
-
-    .search-container {
-        order: 0;
-        width: 100%;
-        flex-basis: auto;
-        margin-left: 0;
-    }
-
+@media (max-width: 420px) {
     .nav-controls {
         flex-wrap: wrap;
     }
 
-    .nav-btn,
-    .language-select {
-        height: 42px;
-        min-width: 60px;
-        padding: 0 12px;
-        font-size: 13px;
+    .size-buttons button,
+    #themeToggle {
+        padding: 7px 9px;
     }
 
-    .auth-buttons {
-        width: 100%;
-        margin-left: 0;
+    .video-card {
+        flex-basis: 85%;
     }
 
-    .auth-btn {
-        flex: 1;
-        height: 44px;
-    }
-
-    .nav-links {
-        gap: 1rem;
-    }
-
-    .layout {
-        grid-template-columns: 1fr;
-        margin-top: 1rem;
-        padding: 0 1rem;
-    }
-
-    .main-content {
-        margin: 20px 16px;
+    .content {
+        padding: 15px 10px;
     }
 }
