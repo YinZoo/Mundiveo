@@ -1,4 +1,3 @@
-
 /* ==============================
    MUNDIVEO - BASIS & KLEUREN
 ================================ */
@@ -37,7 +36,6 @@ body.light {
     --shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
 }
 
-
 /* ==============================
    ALGEMEEN
 ================================ */
@@ -71,7 +69,6 @@ a {
     text-decoration: none;
 }
 
-
 /* ==============================
    NAVBAR
 ================================ */
@@ -100,7 +97,6 @@ a {
     font-weight: bold;
     white-space: nowrap;
 }
-
 
 /* Zoekbalk */
 
@@ -136,7 +132,6 @@ a {
     color: var(--text-muted);
     margin-right: 10px;
 }
-
 
 /* Navbar bediening */
 
@@ -181,7 +176,6 @@ a {
     outline: none;
 }
 
-
 /* Inloggen en registreren */
 
 .auth-buttons {
@@ -217,7 +211,6 @@ a {
     background: var(--bg-hover);
 }
 
-
 /* ==============================
    PAGINA-INDELING
 ================================ */
@@ -226,7 +219,6 @@ a {
     display: flex;
     min-height: calc(100vh - 75px);
 }
-
 
 /* ==============================
    SIDEBAR
@@ -276,7 +268,6 @@ a {
     background: var(--bg-hover);
 }
 
-
 /* ==============================
    HOOFDINHOUD
 ================================ */
@@ -297,7 +288,6 @@ a {
     margin-bottom: 20px;
     color: var(--text-main);
 }
-
 
 /* ==============================
    VIDEO'S HORIZONTAAL
@@ -320,7 +310,6 @@ a {
     scrollbar-width: thin;
     scrollbar-color: var(--accent) var(--bg-panel);
 }
-
 
 /* Videokaarten */
 
@@ -345,7 +334,6 @@ a {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
-
 /* Video-thumbnail */
 
 .video-thumb {
@@ -355,7 +343,6 @@ a {
     object-fit: cover;
     background: var(--bg-hover);
 }
-
 
 /* Video-informatie */
 
@@ -373,7 +360,6 @@ a {
     color: var(--text-muted);
     padding: 0 12px 14px;
 }
-
 
 /* Scrollbalk */
 
@@ -394,7 +380,6 @@ a {
 .video-row::-webkit-scrollbar-thumb:hover {
     background: var(--accent-hover);
 }
-
 
 /* ==============================
    RESPONSIVE - TABLETS
@@ -418,7 +403,6 @@ a {
         width: 30%;
     }
 }
-
 
 /* ==============================
    RESPONSIVE - MOBIEL
@@ -492,7 +476,6 @@ a {
         font-size: 20px;
     }
 }
-
 
 /* ==============================
    KLEINE MOBIELE SCHERMEN
