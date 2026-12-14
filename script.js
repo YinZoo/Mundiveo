@@ -93,3 +93,43 @@ if (loginForm) {
 
     });
 }
+
+/* ==============================
+   SIGNUPPAGINA (signup.html)
+   Het formulier bestaat alleen op de signuppagina.
+================================ */
+
+const signupForm = document.getElementById("signupForm");
+
+if (signupForm) {
+
+    const signupPassword = document.getElementById("signupPassword");
+    const confirmPassword = document.getElementById("confirmPassword");
+
+    // Laat de browser een melding tonen als de wachtwoorden niet overeenkomen
+    function checkPasswordsMatch() {
+
+        if (confirmPassword.value !== signupPassword.value) {
+            confirmPassword.setCustomValidity("Passwords do not match");
+        } else {
+            confirmPassword.setCustomValidity("");
+        }
+
+    }
+
+    signupPassword.addEventListener("input", checkPasswordsMatch);
+    confirmPassword.addEventListener("input", checkPasswordsMatch);
+
+    signupForm.addEventListener("submit", function (event) {
+
+        // Nog geen backend: voorkom alleen dat de pagina herlaadt
+        event.preventDefault();
+
+        const username = document.getElementById("username").value;
+        const email = document.getElementById("signupEmail").value;
+
+        console.log("Sign up attempt:", username, email);
+
+    });
+
+}
