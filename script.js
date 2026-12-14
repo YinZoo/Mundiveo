@@ -1,53 +1,95 @@
-const themeToggle = document.getElementById("themeToggle");
+/* ==============================
+   ALGEMEEN (alle pagina's)
+   Thema, tekstgrootte en taal.
+   Elke blok controleert eerst of het element bestaat,
+   zodat dit bestand ook op login.html zonder fouten werkt.
+================================ */
 
+/* ---------- Thema (donker/licht) ---------- */
+
+const themeToggle = document.getElementById("themeToggle");
 const savedTheme = localStorage.getItem("mundiveo-theme");
 
+// Op elke pagina het opgeslagen thema toepassen (standaard: donker)
 if (savedTheme === "light") {
     document.body.classList.add("light");
 } else {
     document.body.classList.remove("light");
 }
 
-themeToggle.addEventListener("click", function () {
+// De D/L-knop staat alleen op de homepage
+if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
 
-    document.body.classList.toggle("light");
+        document.body.classList.toggle("light");
 
-    const isLight = document.body.classList.contains("light");
+        const isLight = document.body.classList.contains("light");
 
-    localStorage.setItem(
-        "mundiveo-theme",
-        isLight ? "light" : "dark"
-    );
+        localStorage.setItem(
+            "mundiveo-theme",
+            isLight ? "light" : "dark"
+        );
 
-});
+    });
+}
+
+/* ---------- Tekstgrootte ---------- */
 
 let fontSize = 16;
 
 const sizeUp = document.getElementById("sizeUp");
 const sizeDown = document.getElementById("sizeDown");
 
-sizeUp.addEventListener("click", function () {
+if (sizeUp) {
+    sizeUp.addEventListener("click", function () {
 
-    fontSize = Math.min(fontSize + 1, 24);
+        fontSize = Math.min(fontSize + 1, 24);
 
-    document.body.style.fontSize = fontSize + "px";
+        document.body.style.fontSize = fontSize + "px";
 
-});
+    });
+}
 
-sizeDown.addEventListener("click", function () {
+if (sizeDown) {
+    sizeDown.addEventListener("click", function () {
 
-    fontSize = Math.max(fontSize - 1, 12);
+        fontSize = Math.max(fontSize - 1, 12);
 
-    document.body.style.fontSize = fontSize + "px";
+        document.body.style.fontSize = fontSize + "px";
 
-});
+    });
+}
+
+/* ---------- Taalkeuze ---------- */
 
 const languageSelect = document.getElementById("language");
 
-languageSelect.addEventListener("change", function () {
+if (languageSelect) {
+    languageSelect.addEventListener("change", function () {
 
-    document.documentElement.lang = this.value;
+        document.documentElement.lang = this.value;
 
-    console.log("Selected language:", this.value);
+        console.log("Selected language:", this.value);
 
-});
+    });
+}
+
+/* ==============================
+   LOGINPAGINA (login.html)
+   Het formulier bestaat alleen op de loginpagina.
+================================ */
+
+const loginForm = document.getElementById("loginForm");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", function (event) {
+
+        // Nog geen backend: voorkom alleen dat de pagina herlaadt
+        event.preventDefault();
+
+        const email = document.getElementById("email").value;
+
+        console.log("Login attempt:", email);
+
+    });
+}
