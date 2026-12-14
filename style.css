@@ -1,38 +1,39 @@
+
 /* ==============================
    MUNDIVEO - BASIS & KLEUREN
 ================================ */
 
 :root {
-    --bg-main: #101714;
-    --bg-panel: #18221d;
-    --bg-card: #1d2923;
-    --bg-hover: #26352d;
+    --bg-main: #0B1520;
+    --bg-panel: #152535;
+    --bg-card: #152535;
+    --bg-hover: #20384D;
 
-    --text-main: #f1f5f2;
-    --text-muted: #a4b3a9;
+    --text-main: #F7F9FC;
+    --text-muted: #AAB8C6;
 
-    --accent: #10b981;
-    --accent-hover: #059669;
+    --accent: #00C2A8;
+    --accent-hover: #00A990;
 
-    --border: #2b3b32;
+    --border: #2B4053;
     --shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
 }
 
 /* Lichte modus */
 
 body.light {
-    --bg-main: #f4f7fb;
-    --bg-panel: #ffffff;
-    --bg-card: #ffffff;
-    --bg-hover: #edf2f8;
+    --bg-main: #F7F9FC;
+    --bg-panel: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-hover: #E8EEF4;
 
-    --text-main: #172033;
-    --text-muted: #68758a;
+    --text-main: #1A1F2E;
+    --text-muted: #5A6A7A;
 
-    --accent: #2563eb;
-    --accent-hover: #1d4ed8;
+    --accent: #00C2A8;
+    --accent-hover: #00A990;
 
-    --border: #dce3ed;
+    --border: #E8EEF4;
     --shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
 }
 
@@ -159,8 +160,10 @@ a {
 .size-buttons button:hover,
 #themeToggle:hover {
     background: var(--accent);
-    color: white;
+    color: #FFFFFF;
 }
+
+/* Taalkeuze */
 
 .language-select {
     display: flex;
@@ -194,11 +197,12 @@ a {
 
 .auth-btn.signup {
     background: var(--accent);
-    color: white;
+    color: #0B1520;
 }
 
 .auth-btn.signup:hover {
     background: var(--accent-hover);
+    color: #FFFFFF;
 }
 
 .auth-btn.signin {
