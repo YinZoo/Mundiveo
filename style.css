@@ -1,4 +1,3 @@
-
 /* ==============================
    MUNDIVEO - BASIS & KLEUREN
 ================================ */
@@ -610,4 +609,28 @@ a {
     .content {
         padding: 15px 10px;
     }
+}
+
+/* ==============================
+   FOOTER (alleen homepage)
+================================ */
+
+body.home {
+    display: flex;
+    flex-direction: column;
+}
+
+body.home .layout {
+    flex: 1;
+    min-height: 0;
+}
+
+.footer {
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border);
 }
