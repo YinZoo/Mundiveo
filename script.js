@@ -70,7 +70,7 @@ const translations = {
         search: "Search...",
         signin: "Sign in",
         signup: "Sign up",
-        subscribers: "Subscribers",
+
         subscriptions: "Subscriptions",
         signinPrompt: "Sign in to follow channels and see their latest videos here.",
         trending: "Trending videos in your region",
@@ -105,7 +105,7 @@ const translations = {
         search: "Zoeken...",
         signin: "Inloggen",
         signup: "Registreren",
-        subscribers: "Abonnees",
+
         subscriptions: "Abonnementen",
         signinPrompt: "Log in om kanalen te volgen en hun nieuwste video's hier te zien.",
         trending: "Trending video's in jouw regio",
@@ -140,7 +140,7 @@ const translations = {
         search: "Suchen...",
         signin: "Anmelden",
         signup: "Registrieren",
-        subscribers: "Abonnenten",
+
         subscriptions: "Abonnements",
         signinPrompt: "Melde dich an, um Kanälen zu folgen und ihre neuesten Videos hier zu sehen.",
         trending: "Trendvideos in deiner Region",
@@ -175,7 +175,7 @@ const translations = {
         search: "Rechercher...",
         signin: "Se connecter",
         signup: "S'inscrire",
-        subscribers: "Abonnés",
+
         subscriptions: "Abonnements",
         signinPrompt: "Connectez-vous pour suivre des chaînes et voir leurs dernières vidéos ici.",
         trending: "Vidéos tendance dans votre région",
