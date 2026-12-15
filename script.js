@@ -60,20 +60,6 @@ if (sizeDown) {
     });
 }
 
-/* ---------- Taalkeuze ---------- */
-
-const languageSelect = document.getElementById("language");
-
-if (languageSelect) {
-    languageSelect.addEventListener("change", function () {
-
-        document.documentElement.lang = this.value;
-
-        console.log("Selected language:", this.value);
-
-    });
-}
-
 /* ==============================
    LOGINPAGINA (login.html)
    Het formulier bestaat alleen op de loginpagina.
@@ -133,3 +119,4 @@ if (signupForm) {
     });
 
 }
+
